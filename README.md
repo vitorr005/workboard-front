@@ -1,50 +1,68 @@
-# WorkBoard
+# WorkBoard Frontend
 
-Front-end de um sistema de gerenciamento de tarefas em equipe, com dois perfis de acesso: **Gestor** e **Funcionário**.
+Interface web do sistema WorkBoard desenvolvida em React para gerenciamento de tarefas corporativas.
 
-## Tecnologias
+## Funcionalidades
 
-- React 18 + Vite
-- React Router DOM (rotas)
-- Axios (consumo da API)
-- Tailwind CSS (estilização)
+* Login integrado com API Spring Boot
+* Dashboard para gestores
+* Dashboard para funcionários
+* Cadastro de usuários
+* Cadastro de tarefas
+* Edição de tarefas
+* Exclusão de tarefas
+* Alteração de status
+* Controle de permissões por perfil
 
-## Como rodar o projeto
+## Tecnologias Utilizadas
+
+* React
+* Vite
+* React Router DOM
+* Axios
+* Tailwind CSS
+* Lucide React
+
+## Perfis
+
+### Gestor
+
+* Criar usuários
+* Criar tarefas
+* Editar tarefas
+* Excluir tarefas
+* Acompanhar equipe
+
+### Funcionário
+
+* Visualizar tarefas atribuídas
+* Atualizar status das tarefas
+
+## Integração
+
+O frontend consome a API do projeto WorkBoard API desenvolvida em Spring Boot.
+
+## Como Executar
+
+1. Clonar o repositório
+2. Instalar dependências
 
 ```bash
-# 1. Instalar as dependências
 npm install
+```
 
-# 2. (Opcional) configurar a URL da API
-cp .env.example .env
-# edite o arquivo .env e ajuste VITE_API_URL se o back-end não estiver em localhost:8080
+3. Executar projeto
 
-# 3. Rodar em modo desenvolvimento
+```bash
 npm run dev
 ```
 
-Acesse `http://localhost:5173` no navegador.
+4. Acessar
 
-## Funciona sem o back-end?
-
-Sim. Todas as chamadas à API (em `src/api`) tentam falar com o back-end Spring Boot primeiro.
-Se a API não responder (erro de rede), o sistema usa automaticamente os dados mockados em
-`src/mocks`, então é possível testar a aplicação inteira sem o back-end estar rodando.
-
-### Contas de teste (modo mockado)
-
-| Perfil      | E-mail                  | Senha  |
-|-------------|--------------------------|--------|
-| Gestor      | gestor@workboard.com     | 123456 |
-| Funcionário | maria@workboard.com      | 123456 |
-
-> O back-end não possui um endpoint de login dedicado. Por isso, o login é feito buscando a
-> lista de usuários (`GET /usuario`) e validando e-mail/senha no front-end — veja
-> `src/context/AuthContext.jsx`. Em produção, essa validação deveria acontecer no servidor.
-
-## Build de produção
-
-```bash
-npm run build
-npm run preview
+```text
+http://localhost:5173
 ```
+
+## Autor
+
+João Vitor Souza dos Santos
